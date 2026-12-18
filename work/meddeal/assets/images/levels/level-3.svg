@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img" aria-label="Level 3">
+<defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
+<rect x="2" y="2" width="96" height="136" rx="9" fill="#86BF3E"/>
+<rect x="2" y="2" width="96" height="136" rx="9" fill="url(#g3)"/>
+<g transform="translate(-7.5 2) scale(1.15)" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="50" cy="29" r="8.5"/>
+<path d="M45.2 39.8 C38 33 30 24 25.5 15.2 C24 12.6 20.2 13.6 21 16.6 C24.8 28 33 40.5 40.6 50 L41.6 70 C35 80 29 92 24 103 C22.8 106 26.6 107.8 28.4 105.4 C35.4 96 42.6 86.6 50 80.2 C57.4 86.6 64.6 96 71.6 105.4 C73.4 107.8 77.2 106 76 103 C71 92 65 80 58.4 70 L59.4 50 C67 40.5 75.2 28 79 16.6 C79.8 13.6 76 12.6 74.5 15.2 C70 24 62 33 54.8 39.8"/>
+<path d="M50 45v7"/>
+<path d="M37 59 Q50 63 63 59" stroke-dasharray="3.2 2.6"/><path d="M37.5 55.8 q-4 3.2 0 6.4 M62.5 55.8 q4 3.2 0 6.4"/><path d="M37 66 Q50 70 63 66" stroke-dasharray="3.2 2.6"/><path d="M37.5 62.8 q-4 3.2 0 6.4 M62.5 62.8 q4 3.2 0 6.4"/><path d="M37 73 Q50 77 63 73" stroke-dasharray="3.2 2.6"/><path d="M37.5 69.8 q-4 3.2 0 6.4 M62.5 69.8 q4 3.2 0 6.4"/><path d="M37 80 Q50 84 63 80" stroke-dasharray="3.2 2.6"/><path d="M37.5 76.8 q-4 3.2 0 6.4 M62.5 76.8 q4 3.2 0 6.4"/>
+</g></svg>

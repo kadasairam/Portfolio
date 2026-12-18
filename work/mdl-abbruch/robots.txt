@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mdl-abbruch.de/sitemap.xml
