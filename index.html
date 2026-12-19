@@ -1109,13 +1109,13 @@ async function cursors(){
 const srail=$('#srail'),cards=$$('.pcard'),cta=$('#cta'),flt=$('#float'),abImg=$('#abImg img'),tl=$('#tl'),fill=tl.querySelector('.fillx'),xps=$$('.xp');
 const proc=$('#process'),ptrack=$('#ptrack'),psteps=$$('.pstep'),pbar=$('#pbar'),foot=$('#foot'),fword=$('#fword');
 let fClosed=false,ticking=false,lastY=scrollY,pDist=0;
-function sizeProc(){if(innerWidth<=820){proc.style.removeProperty('--ph');pDist=0;return}pDist=Math.max(0,ptrack.scrollWidth-innerWidth);proc.style.setProperty('--ph',(innerHeight+pDist)+'px');foot.classList.toggle('flat',foot.offsetHeight>innerHeight-10)}
+function sizeProc(){foot.classList.toggle('flat',innerWidth<=820||foot.offsetHeight>innerHeight-10);if(innerWidth<=820){proc.style.removeProperty('--ph');pDist=0;return}pDist=Math.max(0,ptrack.scrollWidth-innerWidth);proc.style.setProperty('--ph',(innerHeight+pDist)+'px');foot.classList.toggle('flat',foot.offsetHeight>innerHeight-10)}
 function onScroll(){ticking=false;const y=scrollY,vh=innerHeight;
  nav.classList.toggle('scrolled',y>20);nav.classList.toggle('hide',y>vh&&y>lastY+2&&!links.classList.contains('open'));if(y<lastY-2)nav.classList.remove('hide');lastY=y;
  flt.classList.toggle('show',!fClosed&&y>vh*.9&&cta.getBoundingClientRect().top>vh*.55);
  srail.classList.toggle('show',y>vh*.6&&document.documentElement.scrollHeight-vh-y>foot.offsetHeight*.6);
  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<vh*.4)cur=s.id});navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
- if(!R){const mob=innerWidth<=820;cards.forEach((c,i)=>{const nx=cards[i+1];if(!nx){c.style.transform='';c.style.setProperty('--dk',0);return}
+ if(!R&&innerWidth>820){const mob=false;cards.forEach((c,i)=>{const nx=cards[i+1];if(!nx){c.style.transform='';c.style.setProperty('--dk',0);return}
   const a=c.getBoundingClientRect(),b=nx.getBoundingClientRect();const p=clamp(1-(b.top-a.top)/a.height);c.style.transform=mob?`translate3d(0,${(p*-14).toFixed(1)}px,0) scale(${1-p*.09})`:`scale(${1-p*.06})`;c.style.setProperty('--dk',(p*.5).toFixed(3))})}
  /* about words + portrait parallax */
  const r=say.getBoundingClientRect();const pr=clamp((vh*.85-r.top)/(r.height+vh*.35));const lit=Math.round(pr*words.length*1.15);words.forEach((w,i)=>w.classList.toggle('lit',R||i<lit));
@@ -1268,16 +1268,18 @@ let wDD=null;$$('.p-pro dt').forEach(dt=>{if(dt.textContent.trim()==='Weight')wD
 const WN={300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold'};
 if(h1&&!R){
   h1.querySelectorAll('.ln>span').forEach(sp=>{const t=sp.textContent;sp.textContent='';[...t].forEach(c=>{if(c===' '){sp.append(' ');return}const s=document.createElement('span');s.className='vch';s.textContent=c;s._w=600;sp.append(s);chars.push(s)})});
-  let px=-9999,py=-9999,inH=false,auto=null;
+  let px=-9999,py=-9999,inH=false,auto=null,hc=null,hk=1;
+  const h1c=()=>{const r=h1.getBoundingClientRect();chars.forEach(s=>{const b=s.getBoundingClientRect();s._c={left:b.left-r.left,top:b.top-r.top,width:b.width,height:b.height}});return{w:r.width,h:r.height}};
+  addEventListener('resize',()=>{hc=null});
   hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;py=e.clientY;inH=true});
   hero.addEventListener('pointerleave',()=>{inH=false});
   const start=performance.now();
   (function loop(t){
     if(scrollY<innerHeight*1.1&&chars.length){
-      let cx=px,cy=py,act=inH;
-      if(!FINE||!inH){const per=7000,k=((t-start)%per)/per;if(k<.45){const r=h1.getBoundingClientRect();cx=r.left-160+(r.width+320)*(k/.45);cy=r.top+r.height*.5;act=true}else act=false}
+      let cx=px,cy=py,act=inH,sw=false;
+      if(!FINE||!inH){const per=7000,k=((t-start)%per)/per;if(k<.45){if(!hc||k<hk)hc=h1c();hk=k;cx=-160+(hc.w+320)*(k/.45);cy=hc.h*.5;act=true;sw=true}else act=false}
       let best=1e9,bw=600,moving=false;
-      for(const s of chars){let tg=600;if(act){const b=s.getBoundingClientRect(),dx=b.left+b.width/2-cx,dy=(b.top+b.height/2-cy)*1.4,d=Math.sqrt(dx*dx+dy*dy);tg=600-310*g(d/95)+100*g((d-170)/70);if(d<best){best=d;bw=tg}}
+      for(const s of chars){let tg=600;if(act){const b=sw?s._c:s.getBoundingClientRect(),dx=b.left+b.width/2-cx,dy=(b.top+b.height/2-cy)*1.4,d=Math.sqrt(dx*dx+dy*dy);tg=600-310*g(d/95)+100*g((d-170)/70);if(d<best){best=d;bw=tg}}
         tg=Math.max(300,Math.min(700,tg));const nw=lerp(s._w,tg,.16);if(Math.abs(nw-s._w)>.4){s._w=nw;s.style.fontWeight=Math.round(nw);moving=true}}
       if(wDD){const r=Math.min(700,Math.max(300,Math.round((act&&best<140?bw:600)/100)*100));const txt=WN[r];if(wDD.textContent!==txt)wDD.textContent=txt}
     }
@@ -1558,6 +1560,7 @@ if(skS){
 .fwa:hover{filter:brightness(1.08);transform:translateY(-2px)}
 @media(max-width:380px){.float .wl{display:none}}
 </style>
+<style id="v42-mobile-scroll">@supports(height:100svh){.hero{min-height:100svh}}</style>
 <style id="v30-hero">
 /* ===== V3.0: faint photo behind the hero canvas. Change --photo to make it lighter or stronger ===== */
 .hero{--photo:.3}
@@ -1599,23 +1602,13 @@ v.addEventListener('scroll',()=>{const m=v.scrollHeight-v.clientHeight;bar.style
 <script src="work/projects.js"></script>
 <script src="work/sites.js"></script>
 <style id="v40-mobile-stack">
-/* mobile: overlapping sticky stack for Selected work */
+/* mobile: Selected work cards scroll in normal flow (the sticky overlap stack was removed: cards are taller than a phone screen) */
 @media(max-width:820px){
   #work .stack{gap:28px;padding-bottom:8px}
-  #work .pcard{position:sticky;top:var(--st,76px);transform-origin:50% 100%;box-shadow:0 -18px 50px -22px #000,0 30px 80px -30px #000;border-radius:26px}
+  #work .pcard{position:relative;top:0;transform:none!important;border-radius:26px}
+  #work .pcard::after{opacity:0}
 }
-@media(max-width:820px) and (prefers-reduced-motion:reduce){#work .pcard{position:relative;top:0}}
 </style>
-<script id="v40-mobile-stack-js">
-(()=>{const cs=[...document.querySelectorAll('#stack .pcard')];if(!cs.length)return;
- /* each card sticks only after its bottom is visible, so tall mobile cards are fully readable before the next one slides over */
- const set=()=>{const vh=innerHeight;cs.forEach((c,i)=>{if(innerWidth>820){c.style.removeProperty('--st');return}
-  const st=Math.min(76+i*10,vh-c.offsetHeight-14);c.style.setProperty('--st',st+'px')})};
- set();addEventListener('resize',set);addEventListener('load',set);
- if('ResizeObserver'in window){const ro=new ResizeObserver(set);cs.forEach(c=>ro.observe(c))}
- cs.forEach(c=>c.querySelectorAll('img').forEach(im=>im.complete||im.addEventListener('load',set)));
-})();
-</script>
 <style id="v41-footer-photo">
 /* V4.1: hero photo moved to footer. Change --fphoto to make it lighter or stronger */
 .foot{--fphoto:.16}
